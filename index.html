@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Instagram Viewer</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    input { padding: 10px; width: 300px; }
+    button { padding: 10px; }
+    .container { margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+<h2>Instagram Viewer</h2>
+<p>Masukkan link postingan Instagram publik:</p>
+
+<input id="igUrl" type="text" placeholder="https://www.instagram.com/p/...">
+<button onclick="loadEmbed()">View</button>
+
+<div id="result" class="container"></div>
+
+<script>
+  async function loadEmbed() {
+    const url = document.getElementById("igUrl").value;
+    if (!url) return alert("Masukkan URL Instagram!");
+
+    const api = `https://graph.facebook.com/v11.0/instagram_oembed?url=${encodeURIComponent(url)}&omitscript=true`;
+
+    const res = await fetch(api);
+    const data = await res.json();
+
+    document.getElementById("result").innerHTML = data.html;
+
+    // Instagram embed script
+    const script = document.createElement('script');
+    script.src = "https://www.instagram.com/embed.js";
+    document.body.appendChild(script);
+  }
+</script>
+
+</body>
+</html>
